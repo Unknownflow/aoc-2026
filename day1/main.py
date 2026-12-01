@@ -1,17 +1,55 @@
-"""Advent of Code 2026 solution starter."""
+"""Advent of Code 2026 solution."""
 
 import argparse
 from pathlib import Path
 
 
-def part1(data: str) -> int | str | None:
+def part1(data: list[str] | list[int]) -> int | str | None:
     """Return the answer for part 1; None means it is not implemented yet."""
-    return None
+    import heapq
+    hashmap = {}
+    heap = []
+    common_count = 3
+    res = 1
+    
+    for num in data:
+        if num not in hashmap:
+            hashmap[num] = 1
+        else:
+            hashmap[num] += 1
+    
+    for key, val in hashmap.items():
+        heapq.heappush(heap, (-val, key))
+    
+    for _ in range(common_count):
+        val, key = heapq.heappop(heap)
+        res *= key
+    
+    return res
 
 
-def part2(data: str) -> int | str | None:
+def part2(data: list[str] | list[int]) -> int | str | None:
     """Return the answer for part 2; None means it is not implemented yet."""
-    return None
+    import heapq
+    hashmap = {}
+    heap = []
+    common_count = 3
+    res = 1
+    
+    for num in data:
+        if num not in hashmap:
+            hashmap[num] = 1
+        else:
+            hashmap[num] += 1
+    
+    for key, val in hashmap.items():
+        heapq.heappush(heap, (val, key))
+    
+    for _ in range(common_count):
+        val, key = heapq.heappop(heap)
+        res *= key
+    
+    return res
 
 
 def main() -> None:
