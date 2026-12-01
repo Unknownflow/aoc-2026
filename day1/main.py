@@ -24,12 +24,24 @@ def main() -> None:
         default=script.with_name("input.txt"),
         help="input file (default: input.txt beside this script)",
     )
+    parser.add_argument(
+        "--integers",
+        action="store_true",
+        help="convert each input line to an integer",
+    )
     args = parser.parse_args()
     try:
-        # Preserve whitespace: some puzzles use spaces and blank lines as data.
-        data = args.input.read_text(encoding="utf-8")
+        # Keep each line's spaces and preserve blank lines for text puzzles.
+        lines = args.input.read_text(encoding="utf-8").splitlines()
     except OSError as error:
         parser.error(f"Cannot read {args.input}: {error}")
+
+    data: list[str] | list[int] = lines
+    if args.integers:
+        try:
+            data = [int(line) for line in lines]
+        except ValueError as error:
+            parser.error(f"Expected one integer per line: {error}")
 
     for number, solve in enumerate((part1, part2), start=1):
         answer = solve(data)

@@ -41,5 +41,15 @@ input file can be supplied explicitly:
 python day1/main.py day1/example.txt
 ```
 
+Input is parsed into a list of strings, one per line. For numeric input, use
+`--integers` to pass a list of integers to both solution functions:
+
+```powershell
+python day1/main.py --integers
+```
+
+Integer mode expects one number per line. Text mode preserves spaces and blank
+lines within the input.
+
 Each day's `part1` and `part2` functions return their respective answers, which
 are printed when the script runs.
